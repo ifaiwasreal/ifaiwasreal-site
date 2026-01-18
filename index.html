@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>If AI Was Real</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0e0e0e;
+    color: #f2f2f2;
+    margin: 0;
+    padding: 40px 20px;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: auto;
+  }
+  h1 {
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  .today {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+  }
+  .date {
+    color: #999;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 40px 0;
+  }
+  .archive li {
+    margin-bottom: 12px;
+    color: #bbb;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IF AI WAS REAL</h1>
+
+  <div class="today">
+    <div class="date" id="today-date"></div>
+    <div id="today-text"></div>
+  </div>
+
+  <hr />
+
+  <ul class="archive" id="archive"></ul>
+</div>
+
+<script>
+fetch("entries.json")
+  .then(r => r.json())
+  .then(entries => {
+    if (!entries.length) return;
+
+    const latest = entries[0];
+
+    document.getElementById("today-date").textContent = latest.date;
+    document.getElementById("today-text").textContent = latest.text;
+
+    const archive = document.getElementById("archive");
+
+    entries.slice(1).forEach(e => {
+      const li = document.createElement("li");
+      li.textContent = `${e.date} — ${e.text}`;
+      archive.appendChild(li);
+    });
+  });
+</script>
+</body>
+</html>
